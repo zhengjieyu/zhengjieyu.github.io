@@ -11,9 +11,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="images/jz-touch.png">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="styles.css?v=20261008-2">
-    <link rel="stylesheet" href="world.css">
-    <link rel="stylesheet" href="archive.css">
+    <link rel="stylesheet" href="styles.css?v=20261201">
+    <link rel="stylesheet" href="world.css?v=20261201">
+    <link rel="stylesheet" href="archive.css?v=20261201">
+
+    <link rel="preload" as="image" href="images/photographs/sea.jpg" fetchpriority="high">
 
     <!-- Prevent theme flash -->
     <script>
@@ -27,6 +29,18 @@
             }
         })();
     </script>
+    <script defer src="blog/data.js"></script>
+    <script defer src="blog/blog.js?v=20261008-2"></script>
+    <script defer src="script.js"></script>
+    <script defer src="world.js?v=20261201"></script>
+    <script defer src="archive.js"></script>
+    <noscript>
+        <style>
+            .world, .world-header, .archive-toolbar, .archive-tabs, #blog-root { display: none; }
+            #world-archive { display: block; position: static; width: 100%; height: auto; max-width: none; max-height: none; margin: 0; }
+            #world-archive::before { display: none; }
+        </style>
+    </noscript>
 </head>
 <body class="bg-global-bg text-global-text antialiased">
 
@@ -76,7 +90,86 @@
         </div>
     </header>
 
-    <!-- Main content -->
+    <header class="world-header">
+        <a href="#" class="world-brand" aria-label="Back to beginning"><img class="world-brand-mark" src="images/jz-mark.svg" width="40" height="40" alt="Jieyu Zheng"><span> / cryptography engineering</span></a>
+        <nav aria-label="Main navigation">
+            <button data-open="publications">Research</button>
+            <button data-open="blog">Blog</button>
+            <button data-scene="2">Photographs</button>
+            <button id="world-terminal-open" aria-label="Open terminal">[ _ ]</button>
+            <button id="world-theme" aria-label="Switch day and night">Day / Night</button>
+        </nav>
+    </header>
+
+    <div class="world">
+        <div class="world-track">
+            <div class="world-stage">
+                <div class="world-sea" aria-hidden="true"></div>
+                <div class="world-shade" aria-hidden="true"></div>
+                <canvas id="lattice-field" aria-label="Interactive projection of a three-dimensional lattice"></canvas>
+                <div class="world-coordinates" aria-hidden="true">FIELD STATION 001<br><span id="field-reading">LIGHT / 00.00</span></div>
+                <section class="world-chapter chapter-intro" aria-label="Introduction">
+                    <p class="world-overline">CRYPTOGRAPHY ENGINEERING RESEARCHER</p>
+                    <h1>Jieyu<br><i>Zheng.</i><span class="world-chinese-name" lang="zh">郑婕妤</span></h1>
+                    <p class="world-local research-intro">I work on post-quantum cryptography — from fast implementations to secure protocols and machine-checked code.</p>
+                    <div class="intro-actions">
+                        <button class="text-action" data-open="publications">Read my research ↗</button>
+                        <button class="text-action" data-open="about">About me ↗</button>
+                    </div>
+                    <p class="personal-aside">Off the clock, collecting light through a lens.</p>
+                </section>
+                <section class="world-chapter chapter-lab" aria-label="Lattice laboratory" inert style="visibility: hidden">
+                    <p class="world-overline">01 / CRYPTOGRAPHY, IN PRACTICE</p>
+                    <h2>From cryptography<br>to working <i>systems.</i></h2>
+                    <p class="lab-research-summary">My research connects algorithms, implementations, and the protocols that use them.</p>
+                    <ul class="research-threads">
+                        <li><span>01</span> Post-quantum cryptography</li>
+                        <li><span>02</span> Efficient software &amp; assembly</li>
+                        <li><span>03</span> Post-quantum TLS &amp; high-assurance code</li>
+                    </ul>
+                    <label class="basis-control">SHEAR THE LATTICE <input id="basis" type="range" min="-1" max="1" step=".01" value="0"><output id="basis-value">0.00</output></label>
+                    <span class="lab-note">Move across the lattice. Change its shape.</span>
+                    <button class="text-action" data-open="publications">Papers &amp; publications ↗</button>
+                </section>
+                <section class="world-chapter chapter-photos" aria-label="Photography" inert style="visibility: hidden">
+                    <p class="world-overline">02 / OUTSIDE THE LAB</p>
+                    <h2>Life doesn't<br>hold <i>still.</i></h2>
+                    <p>A few moments I kept.</p>
+                    <button class="text-action" data-gallery="0">Open the contact sheet ↗</button>
+                </section>
+                <div class="floating-photos" inert style="visibility: hidden">
+                    <button class="floating-photo photo-0" data-gallery="0" aria-label="View A harbor, framed by mountains"><img src="images/photographs/harbor.jpg" alt="A harbor, framed by mountains" loading="lazy"><span>FRAME 01 ↗</span>
+                    </button>
+                    <button class="floating-photo photo-1" data-gallery="3" aria-label="View Tea by the sea"><img src="images/photographs/table.jpg" alt="Tea by the sea" loading="lazy"><span>FRAME 04 ↗</span>
+                    </button>
+                    <button class="floating-photo photo-2" data-gallery="4" aria-label="View An afternoon on two wheels"><img src="images/photographs/street.jpg" alt="An afternoon on two wheels" loading="lazy"><span>FRAME 05 ↗</span>
+                    </button>
+                </div>
+                <div class="world-bottom">
+                    <span id="chapter-name">00 / ARRIVAL</span>
+                    <nav aria-label="Scene navigation">
+                        <button data-scene="0" aria-label="Introduction" aria-current="step">01</button>
+                        <button data-scene="1" aria-label="Lattice laboratory">02</button>
+                        <button data-scene="2" aria-label="Photographs">03</button>
+                    </nav>
+                    <span>SCROLL TO WANDER ↓</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <dialog class="world-dialog archive-dialog" id="world-archive" aria-labelledby="archive-label">
+        <div class="archive-toolbar"><span id="archive-label">JIEYU ZHENG / ARCHIVE</span><button data-dismiss>Back to the sea ×</button></div>
+        <nav class="archive-tabs" aria-label="Archive sections">
+            <button data-open="about">About</button>
+            <button data-open="publications">Papers</button>
+            <button data-open="education">Experience</button>
+            <button data-open="skills">Tools</button>
+            <button data-open="projects">Projects</button>
+            <button data-open="service">Service</button>
+            <button data-open="blog">Blog</button>
+        </nav>
+        <div class="archive-pages">
     <main class="mx-auto max-w-3xl px-4 sm:px-8 home-main">
 
         <section id="about" class="mb-16">
@@ -107,7 +200,7 @@
     </div>
   </div>
 </div>
-<p>I recently completed my Ph.D. at the School of Computer Science, Fudan University, under the supervision of <a href="https://cs.fudan.edu.cn/3f/ba/c25909a278458/page.htm" class="cactus-link">Yunlei Zhao</a>. I will soon join the Max Planck Institute for Security and Privacy (MPI-SP) as a postdoctoral researcher and am currently waiting for my visa. My research focuses on post-quantum cryptography, cryptographic engineering, post-quantum TLS, and high-assurance / machine-checked cryptography.</p>
+<p>I received my PhD from Fudan University, where I was advised by <a href="https://cs.fudan.edu.cn/3f/ba/c25909a278458/page.htm" class="cactus-link">Yunlei Zhao</a>. My research focuses on post-quantum cryptography, cryptographic engineering, post-quantum TLS, and high-assurance / machine-checked cryptography.</p>
             </div>
         </section>
 
@@ -393,16 +486,13 @@
         </section>
 
     </main>
+        </div>
+    </dialog>
 
     <!-- Footer -->
     <div class="mx-auto max-w-3xl px-4 sm:px-8 py-8 text-center text-sm opacity-75">
         <p>© 2026 Jieyu (婕妤) Zheng.</p>
     </div>
 
-    <script src="blog/data.js"></script>
-    <script src="blog/blog.js?v=20261008-2"></script>
-    <script src="script.js"></script>
-    <script src="world.js"></script>
-    <script src="archive.js"></script>
 </body>
 </html>
